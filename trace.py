@@ -27,6 +27,41 @@ TRACE_FLAGS = (
 )
 
 
+def compile_ies(project, photometry, lights, binaries, workspace, runtime):
+    source = (project / photometry['ies']).resolve()
+    if not source.is_file():
+        raise FileNotFoundError(f'IES file not found: {source}')
+
+    multiplier = photometry.get('multiplier', 1.0)
+    origin_z = photometry['origin_z']
+    if not math.isfinite(multiplier) or multiplier <= 0:
+        raise ValueError('IES multiplier must be finite and positive')
+    if not math.isfinite(origin_z):
+        raise ValueError('IES mounting origin must be finite')
+
+    fixtures = workspace / 'fixtures.rad'
+    with fixtures.open('wb') as target:
+        for index, (x, y) in enumerate(lights, 1):
+            name = f'fixture{index}'
+            subprocess.run(
+                [
+                    binaries / 'ies2rad', '-dm', '-t', 'default',
+                    '-m', str(multiplier), '-o', name, source,
+                ],
+                cwd=workspace,
+                env=runtime,
+                check=True,
+            )
+            subprocess.run(
+                [binaries / 'xform', '-t', str(x), str(y), str(origin_z), f'{name}.rad'],
+                cwd=workspace,
+                env=runtime,
+                stdout=target,
+                check=True,
+            )
+    return fixtures
+
+
 def calculate(project, output, radiance=RADIANCE):
     with (project / 'map.toml').open('rb') as source:
         config = tomllib.load(source)
@@ -43,17 +78,23 @@ def calculate(project, output, radiance=RADIANCE):
 
     scene = (project / 'results' / 'room.rad').resolve()
     binaries = radiance.resolve() / 'bin'
-    runtime = dict(
-        os.environ,
-        RAYPATH=f'{scene.parent}{os.pathsep}{radiance.resolve() / "lib"}',
-    )
 
     with tempfile.TemporaryDirectory() as temporary:
-        octree = Path(temporary) / 'room.oct'
+        workspace = Path(temporary)
+        libraries = (workspace, scene.parent, radiance.resolve() / 'lib')
+        runtime = dict(os.environ, RAYPATH=os.pathsep.join(map(str, libraries)))
+
+        scenes = [scene]
+        if 'photometry' in config:
+            scenes.append(compile_ies(
+                project, config['photometry'], config['lights'], binaries, workspace, runtime,
+            ))
+
+        octree = workspace / 'room.oct'
         with octree.open('wb') as target:
             # -f embeds the compiled scene instead of referring back to room.rad.
             subprocess.run(
-                [binaries / 'oconv', '-f', scene],
+                [binaries / 'oconv', '-f', *scenes],
                 stdout=target,
                 env=runtime,
                 check=True,

@@ -5,3 +5,14 @@ step = 0.1
 lights = [[0.6, 1.8], [2.7, 2.1], [4.7, 0.9]]
 door = [1.4, 0.8]
 average_rotated_samples = false
+
+[photometry]
+ies = "vendor/060566-4000K.ies"
+
+# Scale the IES distribution to the rated flux: 4100 lm / 3594.75488 lm (integrated IES).
+# Use 1.0 to keep the measured flux without changing the angular distribution.
+multiplier = 1.1405506450628027
+
+# Height of the panel center above the floor: 2.70 m ceiling minus half the 0.032 m thickness.
+# The emitting face is at 2.668 m.
+origin_z = 2.684
