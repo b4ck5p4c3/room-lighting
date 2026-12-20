@@ -1,0 +1,10 @@
+# LLM
+.crush/
+
+# Python
+__pycache__/
+.ruff_cache/
+
+# Radiance
+/radiance/
+/Radiance_*_Linux.zip

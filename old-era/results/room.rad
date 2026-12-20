@@ -1,0 +1,106 @@
+# Materials
+# plastic: RGB diffuse reflectance, specular fraction, roughness.
+# Ceiling 70%, walls 50%, floor 20%; all matte.
+
+void plastic ceiling
+0
+0
+5 0.7 0.7 0.7 0 0
+
+void plastic walls
+0
+0
+5 0.5 0.5 0.5 0 0
+
+void plastic floor
+0
+0
+5 0.2 0.2 0.2 0 0
+
+# Room envelope: 5.40 x 3.60 x 2.70 m.
+# Origin at the upper-left corner of the plan; X right, Y down, Z up.
+# polygon: 0 strings, 0 integers, 12 reals (four XYZ vertices in metres).
+# The door is a map overlay only.
+
+floor polygon bottom
+0
+0
+12
+0 0 0
+5.4 0 0
+5.4 3.6 0
+0 3.6 0
+
+ceiling polygon top
+0
+0
+12
+0 3.6 2.7
+5.4 3.6 2.7
+5.4 0 2.7
+0 0 2.7
+
+walls polygon wall_0
+0
+0
+12
+0 0 0
+0 0 2.7
+5.4 0 2.7
+5.4 0 0
+
+walls polygon wall_1
+0
+0
+12
+5.4 0 0
+5.4 0 2.7
+5.4 3.6 2.7
+5.4 3.6 0
+
+walls polygon wall_2
+0
+0
+12
+5.4 3.6 0
+5.4 3.6 2.7
+0 3.6 2.7
+0 3.6 0
+
+walls polygon wall_3
+0
+0
+12
+0 3.6 0
+0 3.6 2.7
+0 0 2.7
+0 0 0
+
+# Panels: ERA SPL-8-40-6K-W-SET, 2800 lm each.
+# Uniform Lambertian emission; no IES data. The RGB value is
+# 2800 / (179 * pi * 0.595^2), with emitting faces 8 mm below the ceiling.
+
+void light luminaire
+0
+0
+3 14.064399569588423 14.064399569588423 14.064399569588423
+
+# Panel 1: plan centre (1.20, 1.20) m.
+luminaire polygon fixture_1
+0
+0
+12
+0.9025 0.9025 2.692
+0.9025 1.4975 2.692
+1.4975 1.4975 2.692
+1.4975 0.9025 2.692
+
+# Panel 2: plan centre (4.20, 2.40) m.
+luminaire polygon fixture_2
+0
+0
+12
+3.9025 2.1025 2.692
+3.9025 2.6975 2.692
+4.4975 2.6975 2.692
+4.4975 2.1025 2.692
