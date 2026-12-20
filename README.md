@@ -1,7 +1,7 @@
 # Освещение мастерской
 
 - [`old-era`](old-era/) — две панели ЭРА.
-- [`new-titan`](new-titan/) — три панели Arlight, смещённая расстановка.
+- [`new-titan`](new-titan/) — четыре панели Arlight, по одной у каждого угла.
 
 ## Radiance
 

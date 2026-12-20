@@ -2,7 +2,7 @@ title = "Arlight DL-TITAN-COMFORT 060566"
 width = 5.4
 length = 3.6
 step = 0.1
-lights = [[0.6, 1.8], [2.7, 2.1], [4.7, 0.9]]
+lights = [[1.5, 0.9], [3.9, 0.9], [1.5, 2.7], [3.9, 2.7]]
 door = [1.4, 0.8]
 average_rotated_samples = false
 
